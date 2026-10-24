@@ -1,244 +1,377 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dulce Antojazo · Postres Deliciosos</title>
-    <meta name="description" content="Postres artesanales hechos con amor en Cali. Mini postres, cheesecake, fresas con crema y combos para eventos. Pedidos por WhatsApp.">
-    <meta name="author" content="Dulce Antojazo">
-    <meta name="theme-color" content="#3a144a">
-    <link rel="canonical" href="https://pucxcg.github.io/DulceAntojazo/">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dulce Antojazo · Mini postres y pasabocas para eventos en Cali</title>
+<meta name="description" content="Mini postres, mini sándwiches, mini hamburguesas, empanadas, malvaviscos y combos desde 30 personas para tus eventos en Cali. Pedidos por encargo por WhatsApp.">
+<meta name="author" content="Dulce Antojazo">
+<meta name="theme-color" content="#1c0b2b">
+<link rel="canonical" href="https://pucxcg.github.io/DulceAntojazo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dulce Antojazo">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://pucxcg.github.io/DulceAntojazo/">
+<meta property="og:title" content="Dulce Antojazo · Pasabocas y combos para eventos en Cali">
+<meta property="og:description" content="Mini postres, pasabocas salados y combos desde 30 personas. Más de 220 pedidos entregados. Pide por WhatsApp.">
+<meta property="og:image" content="https://pucxcg.github.io/DulceAntojazo/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dulce Antojazo · Pasabocas y combos para eventos en Cali">
+<meta name="twitter:description" content="Mini postres, pasabocas salados y combos desde 30 personas. Más de 220 pedidos entregados. Pide por WhatsApp.">
+<meta name="twitter:image" content="https://pucxcg.github.io/DulceAntojazo/og-image.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,100;1,9..144,600,100&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1c0b2b; --bg2:#26103a; --card:#2f1647; --line:rgba(228,218,255,.14);
+  --lav:#e4daff; --lav2:#b9a4f0; --txt:#f4efff; --mut:#bcadd6; --acc:#ffd166; --wa:#25d366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Fraunces',serif;font-variation-settings:'SOFT' 100;font-weight:800;line-height:1.05}
+em{font-style:italic;font-weight:600;color:var(--lav2)}
+.eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);font-weight:500}
 
-    <!-- Vista previa al compartir (WhatsApp, Instagram, Facebook) -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Dulce Antojazo">
-    <meta property="og:locale" content="es_CO">
-    <meta property="og:url" content="https://pucxcg.github.io/DulceAntojazo/">
-    <meta property="og:title" content="Dulce Antojazo · Postres artesanales en Cali">
-    <meta property="og:description" content="Postres artesanales hechos con amor en Cali. Mini postres, cheesecake, fresas con crema y combos para eventos. Pedidos por WhatsApp.">
-    <meta property="og:image" content="https://pucxcg.github.io/DulceAntojazo/og-image.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Dulce Antojazo · Postres artesanales en Cali">
-    <meta name="twitter:description" content="Postres artesanales hechos con amor en Cali. Mini postres, cheesecake, fresas con crema y combos para eventos. Pedidos por WhatsApp.">
-    <meta name="twitter:image" content="https://pucxcg.github.io/DulceAntojazo/og-image.jpg">
+/* fondo doodle sutil */
+body::before{content:'';position:fixed;inset:0;background:url('fondo.webp') center/600px repeat;opacity:.05;pointer-events:none;z-index:0}
+main,header,footer,nav{position:relative;z-index:1}
 
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="estilos_index.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nosifer&family=Rubik+Wet+Paint&display=swap" rel="stylesheet">
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(28,11,43,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:800;font-size:1.2rem}
+.brand img{width:38px;height:38px;border-radius:50%}
+.links{display:flex;gap:28px;font-size:.95rem;color:var(--mut)}
+.links a:hover{color:var(--txt)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .2s,box-shadow .2s;cursor:pointer;border:0;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#06290f}
+.btn-wa:hover{box-shadow:0 10px 30px -8px rgba(37,211,102,.6)}
+.btn-ghost{border:1px solid var(--line);color:var(--txt)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+nav .btn{padding:9px 16px;font-size:.88rem}
+
+/* HERO */
+.hero{padding:72px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin:16px 0 20px}
+.hero p.lead{font-size:1.15rem;color:var(--mut);max-width:30em}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.aviso{margin-top:22px;font-size:.92rem;color:var(--mut);background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.3);border-radius:14px;padding:12px 16px;max-width:32em}
+.aviso b{color:var(--acc)}
+.trust{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.trust b{display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--lav)}
+.trust span{font-size:.85rem;color:var(--mut)}
+.collage{position:relative;height:500px}
+.collage img{position:absolute;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:4px solid var(--bg2)}
+.collage .a{width:62%;height:72%;right:0;top:0}
+.collage .b{width:48%;height:46%;left:0;bottom:4%}
+.collage .c{width:36%;height:34%;right:8%;bottom:-2%;border-radius:50%}
+.sticker{position:absolute;left:4%;top:8%;background:var(--acc);color:#3a1d00;font-weight:700;border-radius:50%;width:116px;height:116px;display:grid;place-items:center;text-align:center;font-size:.85rem;line-height:1.15;transform:rotate(-10deg);box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}
+.sticker b{font-family:'Fraunces',serif;font-size:1.5rem;display:block}
+
+/* SECCIONES */
+section{padding:90px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 52px}
+.head h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:10px 0 12px}
+.head p{color:var(--mut)}
+
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.paso{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.paso .n{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--lav2);font-weight:800}
+.paso h3{font-size:1.3rem;margin:6px 0 8px}
+.paso p{color:var(--mut);font-size:.95rem}
+
+/* catálogo */
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:36px;flex-wrap:wrap}
+.tab{padding:10px 22px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:none;font:inherit;font-weight:500;cursor:pointer}
+.tab.on{background:var(--lav);color:var(--bg);border-color:var(--lav)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.prod:hover{transform:translateY(-4px);border-color:var(--lav2)}
+.prod img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.prod .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font-size:1.2rem}
+.prod p{font-size:.88rem;color:var(--mut);flex:1}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price b{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--acc)}
+.price small{font-size:.75rem;color:var(--lav2)}
+.prod a.mini{margin-top:6px;text-align:center;padding:10px;border-radius:12px;background:rgba(228,218,255,.08);font-weight:600;font-size:.88rem}
+.prod a.mini:hover{background:var(--wa);color:#06290f}
+.sabores{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:36px}
+.sabores span{padding:8px 16px;border-radius:999px;border:1px dashed var(--lav2);font-size:.9rem}
+
+/* combos */
+.combos{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ctabs .tab b{font-family:'Fraunces',serif}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.combo{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column}
+.combo.top{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.combo .tag{position:absolute;top:-12px;right:20px;background:var(--acc);color:#3a1d00;font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:999px}
+.combo h3{font-size:1.6rem}
+.combo .pp{font-family:'Fraunces',serif;font-size:2rem;color:var(--lav);margin:6px 0 2px}
+.combo .pu{font-size:.82rem;color:var(--mut);margin-bottom:16px}
+.combo ul{list-style:none;display:grid;gap:8px;margin-bottom:22px;flex:1;align-content:start}
+.combo li{display:flex;gap:10px;font-size:.95rem}
+.combo li::before{content:'✦';color:var(--acc)}
+.combo .btn{justify-content:center}
+.cnote{text-align:center;margin-top:34px;color:var(--mut)}
+.cnote a{color:var(--lav);text-decoration:underline}
+
+/* calculadora */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,#3b1a5c,#24103a);border:1px solid var(--line);border-radius:32px;padding:48px}
+.calc h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:10px 0}
+.calc p{color:var(--mut)}
+.calc .box{background:rgba(0,0,0,.25);border-radius:22px;padding:26px;display:grid;gap:14px}
+.calc label{font-size:.85rem;color:var(--mut)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:12px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--txt);font:inherit;cursor:pointer}
+.seg button.on{background:var(--lav);color:var(--bg);font-weight:600}
+.calc input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--txt);font:inherit;font-size:1.1rem}
+.total{font-family:'Fraunces',serif;font-size:2.6rem;color:var(--acc)}
+.total-d{font-size:.85rem;color:var(--mut);min-height:1.3em}
+
+/* finde */
+.finde{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fcard{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:3/4}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcard div{position:absolute;inset:auto 0 0;padding:16px;background:linear-gradient(transparent,rgba(20,6,32,.95))}
+.fcard h3{font-size:1.05rem}
+.fcard p{font-size:.78rem;color:var(--lav)}
+
+.nos{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.nos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;border:4px solid var(--bg2)}
+.nos h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:10px 0 18px}
+.nos p:not(.eyebrow){color:var(--mut);margin-bottom:14px;font-size:1.05rem}
+@media(max-width:960px){.nos{grid-template-columns:1fr;gap:30px}.nos img{aspect-ratio:4/3}}
+/* reseñas */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.res .st{color:var(--acc);letter-spacing:2px;margin-bottom:10px}
+.res p{font-size:.95rem}
+.res b{display:block;margin-top:14px;color:var(--lav2);font-weight:500;font-size:.9rem}
+
+/* cta final */
+.final{text-align:center;padding:100px 20px}
+.final h2{font-size:clamp(2.2rem,6vw,4rem);max-width:14em;margin:0 auto 18px}
+.final p{color:var(--mut);margin-bottom:30px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mut);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--txt)}
+.float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6)}
+.float svg{width:30px;height:30px}
+
+@media(max-width:960px){
+  .hero .wrap,.calc{grid-template-columns:1fr}
+  .collage{height:380px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .finde{grid-template-columns:repeat(2,1fr)}
+  .rgrid{grid-template-columns:1fr 1fr}
+  .links{display:none}
+}
+@media(max-width:600px){
+  section{padding:64px 0}
+  .hero{padding:40px 0 60px}
+  .pasos,.rgrid{grid-template-columns:1fr}
+  .grid{gap:12px}
+  .prod .body{padding:12px}
+  .prod p{display:none}
+  .calc{padding:26px}
+  .sticker{width:92px;height:92px;font-size:.72rem}
+  .sticker b{font-size:1.2rem}
+  nav .btn span{display:none}
+}
+</style>
 </head>
-
 <body>
-    <nav class="navbar navbar-expand-lg bg-light">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="index.html"><img src="logo.webp" style="height: 40px;"></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="eventos" aria-current="page" href="eventos.html">Eventos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="eventos" href="nosotros.html">Nosotros</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
-    <!-- Botón flotante WhatsApp -->
-    <a href="https://wa.me/573006096947?text=Hola%21%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20hacer%20un%20pedido%20%F0%9F%98%8A" target="_blank" rel="noopener" class="whatsapp-flotante">
-        <svg viewBox="0 0 24 24" fill="white" width="28" height="28">
-            <path
-                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-        </svg>
-        <span>Pedir aquí</span>
-    </a>
+<nav>
+  <div class="wrap">
+    <a href="#" class="brand"><img src="logo.webp" alt="">Dulce Antojazo</a>
+    <div class="links">
+      <a href="#catalogo">Catálogo</a><a href="#combos">Combos</a><a href="#calcular">Cotizar</a><a href="#nosotros">Nosotros</a><a href="#resenas">Reseñas</a>
+    </div>
+    <a class="btn btn-wa" data-wa><span>Pedir por WhatsApp</span></a>
+  </div>
+</nav>
 
-    <!-- HERO -->
-    <header class="hero">
-        <span class="hero-emoji"><img src="logo2.webp" style="width: 100px; height: auto;"></span>
-        <h1 style="font-family: 'Rubik Wet Paint', system-ui;">Dulce Antojazo</h1>
-        <p>Postres artesanales hechos con amor · Cali, Colombia</p>
-    </header>
-    <div class="divider-ribbon"></div>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Pasabocas para eventos · Cali</p>
+      <h1>Lo que tus invitados <em>no van a dejar</em> en la mesa.</h1>
+      <p class="lead">Mini postres, mini sándwiches, hamburguesitas, empanadas y combos desde 30 personas. Todo hecho por encargo, fresco y listo para servir.</p>
+      <div class="ctas">
+        <a href="#combos" class="btn btn-ghost">Ver combos</a>
+        <a class="btn btn-wa" data-wa>Cotizar mi evento</a>
+      </div>
+      <p class="aviso">📅 Agenda con <b>5 días</b> de anticipación. ¿Es para antes? Escríbenos: a veces podemos tomarlo hasta 2 días antes.</p>
+      <div class="trust">
+        <div><b>+220</b><span>pedidos entregados</span></div>
+        <div><b>5</b><span>sabores de mini postre</span></div>
+        <div><b>30–100</b><span>personas por combo</span></div>
+      </div>
+    </div>
+    <div class="collage">
+      <img class="a" src="shots.webp" alt="Mini postres en vasitos">
+      <img class="b" src="sandwich.webp" alt="Mini sándwiches">
+      <img class="c" src="minihamburguesa.webp" alt="Mini hamburguesa">
+      <div class="sticker"><div>desde<b>$1.700</b>por postre</div></div>
+    </div>
+  </div>
+</header>
 
-    <!-- CATÁLOGO -->
-    <section class="catalog-section">
-        <p class="section-label">Nuestros productos</p>
-        <h2 class="section-title">Catálogo de Postres</h2>
+<main>
+<section>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Así de fácil</p><h2>Tu pedido en <em>3 pasos</em></h2></div>
+    <div class="pasos">
+      <div class="paso"><div class="n">01</div><h3>Elige</h3><p>Un combo armado o los productos sueltos que quieras, en la cantidad de tu evento.</p></div>
+      <div class="paso"><div class="n">02</div><h3>Agenda</h3><p>Escríbenos por WhatsApp con 5 días de anticipación: fecha, sabores y cantidades. Te confirmamos disponibilidad y total.</p></div>
+      <div class="paso"><div class="n">03</div><h3>Disfruta</h3><p>Lo preparamos por encargo y lo recibes empacado, con cucharitas, listo para servir.</p></div>
+    </div>
+  </div>
+</section>
 
-        <div class="row g-4">
+<section id="catalogo">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Catálogo para eventos</p><h2>Dulce, salado <em>o los dos</em></h2><p>Precio por unidad. Entre más pides, mejor precio.</p></div>
+    <div class="tabs" id="catTabs">
+      <button class="tab on" data-cat="todo">Todo</button>
+      <button class="tab" data-cat="dulce">Dulce</button>
+      <button class="tab" data-cat="salado">Salado</button>
+    </div>
+    <div class="grid" id="catGrid"></div>
+    <div class="sabores" id="sabores"></div>
+  </div>
+</section>
 
-            <!-- Postres -->
-            <div class="col-12 col-md-4">
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-inner">
-                        <div class="flip-front postre-card">
-                            <img loading="lazy" decoding="async" src="postrelimon.webp" alt="Postres" class="card-img">
-                            <p class="card-name">Postres</p>
-                            <span class="card-price">Detal $8.000 · Mayor (12u) $6.000</span>
-                            <p class="card-hint">👆 Toca para ver los detalles</p>
-                        </div>
-                        <div class="flip-back">
-                            <p class="card-name">🍮 Postres</p>
-                            <ul class="card-flavors"><li>Limón</li>
-                                <li>Maracuyá</li>
-                                <li>Fresa</li></ul>
-                            <a class="btn-pedir" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/573006096947?text=Hola%21%20Quiero%20pedir%3A%20Postres%20%F0%9F%98%8A">Pedir por WhatsApp</a>
-                            <p class="card-hint">👆 Toca para volver</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section id="combos" class="combos">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Paquetes listos</p><h2>Combos <em>por invitados</em></h2><p>Sin hacer cuentas: elige cuántas personas y listo.</p></div>
+    <div class="tabs ctabs" id="comboTabs"></div>
+    <div class="cgrid" id="comboGrid"></div>
+    <p class="cnote">¿Quieres combinar a tu gusto? También puedes pedir nuestros productos por separado — <a href="#catalogo">ver catálogo</a>.</p>
+  </div>
+</section>
 
-            <!-- CheeseCake -->
-            <div class="col-12 col-md-4">
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-inner">
-                        <div class="flip-front postre-card">
-                            <img loading="lazy" decoding="async" src="cheesecake.webp" alt="CheeseCake" class="card-img">
-                            <p class="card-name">CheeseCake</p>
-                            <span class="card-price">$12.000 c/u</span>
-                            <p class="card-hint">👆 Toca para ver los detalles</p>
-                        </div>
-                        <div class="flip-back">
-                            <p class="card-name">🍰 CheeseCake</p>
-                            <ul class="card-flavors"><li>CheeseCake de Fresa</li>
-                                <li>CheeseCake de Limón</li>
-                                <li>CheeseCake de Maracuyá</li>
-                                <li>CheeseCake de Arequipe</li>
-                                <li>CheeseCake de Oreo</li></ul>
-                            <a class="btn-pedir" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/573006096947?text=Hola%21%20Quiero%20pedir%3A%20CheeseCake%20%F0%9F%98%8A">Pedir por WhatsApp</a>
-                            <p class="card-hint">👆 Toca para volver</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section id="calcular">
+  <div class="wrap">
+    <div class="calc">
+      <div>
+        <p class="eyebrow">Calculadora</p>
+        <h2>¿Cuánto me salen los <em>mini postres</em>?</h2>
+        <p>Escribe la cantidad y te mostramos el total con el precio por mayor aplicado automáticamente.</p>
+      </div>
+      <div class="box">
+        <label>Tamaño</label>
+        <div class="seg" id="seg"><button class="on" data-id="postre1">1 oz</button><button data-id="postre2">2 oz</button></div>
+        <label for="cant">Cantidad</label>
+        <input id="cant" type="number" min="1" value="30" inputmode="numeric">
+        <div class="total" id="total">$0</div>
+        <div class="total-d" id="totalD"></div>
+        <a class="btn btn-wa" id="calcWa" style="justify-content:center">Pedir esta cantidad</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <!-- Shots -->
-            <div class="col-12 col-md-4">
-                <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                    <div class="flip-inner">
-                        <div class="flip-front postre-card">
-                            <img loading="lazy" decoding="async" src="shots.webp" alt="Shots" class="card-img">
-                            <p class="card-name">Mini postres para Fiestas</p>
-                            <span class="card-price">Precio por volumen</span>
-                            <p class="card-hint">👆 Toca para ver los detalles</p>
-                        </div>
-                        <div class="flip-back">
-                            <p class="card-name">🥃 Mini postres para Fiestas</p>
-                            <ul class="card-flavors"><li>Shot de Fresa</li>
-                                <li>Shot de Limón</li>
-                                <li>Shot de Maracuyá</li>
-                                <li>Shot de Arequipe</li>
-                                <li>Shot de Oreo</li></ul>
-                            <a class="btn-pedir" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/573006096947?text=Hola%21%20Quiero%20pedir%3A%20Mini%20postres%20para%20Fiestas%20%F0%9F%98%8A">Pedir por WhatsApp</a>
-                            <p class="card-hint">👆 Toca para volver</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section>
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Cada fin de semana</p><h2>Antojos <em>para ti</em></h2><p>Además de eventos, preparamos estos postres individuales por encargo.</p></div>
+    <div class="finde" id="finde"></div>
+  </div>
+</section>
 
-        </div>
-    </section>
+<section id="nosotros">
+  <div class="wrap nos">
+    <img src="combo50.webp" alt="Mesa con mini sándwiches y mini postres de Dulce Antojazo" loading="lazy">
+    <div>
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Hecho en Cali, <em>por encargo</em></h2>
+      <p>Somos Dulce Antojazo, un emprendimiento caleño enfocado en la elaboración de mini postres y pasabocas para toda clase de eventos. Creamos experiencias que se adaptan a cada ocasión, cuidando cada detalle para que disfrutes no solo del sabor, sino también de la presentación.</p>
+      <p>Nuestro menú está pensado para todos los presupuestos: puedes elegir un combo listo o armarlo a tu gusto, según tu necesidad y el estilo de tu evento. Cada pedido se prepara fresco, por encargo.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- FRESAS COMO POSTRES -->
-    <section class="shots-section">
-        <div class="shots-inner">
-            <p class="section-label">Cada fin de semana</p>
-            <h2 class="section-title">Fresas como Postres</h2>
+<section id="resenas">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Lo que dicen</p><h2>Eventos que <em>se acabaron rápido</em></h2></div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
 
-            <div class="row g-4">
+<section class="final">
+  <h2>¿Tienes un evento pronto? <em>Hablemos.</em></h2>
+  <p>Todo es por encargo: agenda con 5 días de anticipación. Si tu evento es antes, escríbenos igual — muchas veces podemos tomarlo hasta 2 días antes.</p>
+  <a class="btn btn-wa" data-wa>Escribir por WhatsApp</a>
+</section>
+</main>
 
-                <!-- Fresas con Crema -->
-                <div class="col-12 col-md-4">
-                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                        <div class="flip-inner">
-                            <div class="flip-front postre-card">
-                            <img loading="lazy" decoding="async" src="fresascrema.webp" alt="Fresas con Crema" class="card-img">
-                            <p class="card-name">Fresas con Crema</p>
-                            <span class="card-price">9 Onz $12.000 · 12 Onz $14.000</span>
-                            <p class="card-hint">👆 Toca para ver los detalles</p>
-                        </div>
-                        <div class="flip-back">
-                            <p class="card-name">🍓 Fresas con Crema</p>
-                            <ul class="card-flavors"><li>Fresas con crema (sencillas)</li></ul>
-                            <a class="btn-pedir" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/573006096947?text=Hola%21%20Quiero%20pedir%3A%20Fresas%20con%20Crema%20%F0%9F%98%8A">Pedir por WhatsApp</a>
-                            <p class="card-hint">👆 Toca para volver</p>
-                        </div>
-                        </div>
-                    </div>
-                </div>
+<footer>
+  <div class="wrap">
+    <span>© Dulce Antojazo · Cali, Colombia</span>
+    <span><a href="#" data-ig>Instagram @dulce.antojazo</a> · <a href="#" data-tt>TikTok @dulceantojazo</a> · 300 609 69 47</span>
+  </div>
+</footer>
+<a class="float" data-wa aria-label="WhatsApp"></a>
 
-                <!-- Fresas con Brownie -->
-                <div class="col-12 col-md-4">
-                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                        <div class="flip-inner">
-                            <div class="flip-front postre-card">
-                            <img loading="lazy" decoding="async" src="fresasbrownie.webp" alt="Fresas con Brownie" class="card-img">
-                            <p class="card-name">Fresas con Brownie</p>
-                            <span class="card-price">9 Onz $14.000 · 12 Onz $16.000</span>
-                            <p class="card-hint">👆 Toca para ver los detalles</p>
-                        </div>
-                        <div class="flip-back">
-                            <p class="card-name">🍫 Fresas con Brownie</p>
-                            <ul class="card-flavors"><li>Fresas, crema y brownie</li></ul>
-                            <a class="btn-pedir" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/573006096947?text=Hola%21%20Quiero%20pedir%3A%20Fresas%20con%20Brownie%20%F0%9F%98%8A">Pedir por WhatsApp</a>
-                            <p class="card-hint">👆 Toca para volver</p>
-                        </div>
-                        </div>
-                    </div>
-                </div>
+<script src="datos.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=DA.link();a.target='_blank';a.rel='noopener';if(a.classList.contains('btn')&&!a.querySelector('svg'))a.insertAdjacentHTML('afterbegin',DA.waIcon)});
+$('.float').innerHTML=DA.waIcon;
+document.querySelectorAll('[data-ig]').forEach(a=>a.href=DA.instagram);
+document.querySelectorAll('[data-tt]').forEach(a=>a.href=DA.tiktok);
 
-                <!-- Fresas con Oreo -->
-                <div class="col-12 col-md-4">
-                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                        <div class="flip-inner">
-                            <div class="flip-front postre-card">
-                            <img loading="lazy" decoding="async" src="fresasoreo.webp" alt="Fresas con Oreo" class="card-img">
-                            <p class="card-name">Fresas con Oreo</p>
-                            <span class="card-price">9 Onz $13.000 · 12 Onz $15.000</span>
-                            <p class="card-hint">👆 Toca para ver los detalles</p>
-                        </div>
-                        <div class="flip-back">
-                            <p class="card-name">🍪 Fresas con Oreo</p>
-                            <ul class="card-flavors"><li>Fresas, crema y galleta Oreo</li></ul>
-                            <a class="btn-pedir" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://wa.me/573006096947?text=Hola%21%20Quiero%20pedir%3A%20Fresas%20con%20Oreo%20%F0%9F%98%8A">Pedir por WhatsApp</a>
-                            <p class="card-hint">👆 Toca para volver</p>
-                        </div>
-                        </div>
-                    </div>
-                </div>
+function catalogo(cat){
+  $('#catGrid').innerHTML=DA.eventos.filter(p=>cat==='todo'||p.cat===cat).map(p=>`
+    <article class="prod"><img src="${DA.img+p.img}" alt="${p.nombre}" loading="lazy">
+      <div class="body"><h3>${p.nombre}</h3><p>${p.desc}</p>
+        <div class="price"><b>${p.desdeTxt?'<small style="font-size:.7rem;color:var(--mut)">desde </small>':''}${DA.fmt(p.precio)}</b><small>${p.nota}</small></div>
+        <a class="mini" target="_blank" rel="noopener" href="${DA.link('Hola! Quiero cotizar: '+p.nombre)}">Cotizar</a>
+      </div></article>`).join('');
+}
+catalogo('todo');
+$('#catTabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#catTabs .tab').forEach(t=>t.classList.toggle('on',t===b));catalogo(b.dataset.cat)};
+$('#sabores').innerHTML='<span style="border:0">Sabores de mini postre:</span>'+DA.sabores.map(s=>`<span>${s}</span>`).join('');
 
-            </div>
-        </div>
-    </section>
+function combos(n){
+  $('#comboGrid').innerHTML=DA.combos[n].map(c=>`
+    <div class="combo ${c.top?'top':''}">${c.top?'<span class="tag">Más pedido</span>':''}
+      <h3>Combo ${c.id}</h3><div class="pp">${DA.fmt(c.precio)}</div><div class="pu">≈ ${DA.fmt(c.precio/n)} por invitado</div>
+      <ul>${c.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <a class="btn ${c.top?'btn-wa':'btn-ghost'}" target="_blank" rel="noopener" href="${DA.link('Hola! Quiero el Combo '+c.id+' para '+n+' personas')}">Lo quiero</a>
+    </div>`).join('');
+}
+$('#comboTabs').innerHTML=Object.keys(DA.combos).map((n,i)=>`<button class="tab ${i?'':'on'}" data-n="${n}"><b>${n}</b> personas</button>`).join('');
+$('#comboTabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#comboTabs .tab').forEach(t=>t.classList.toggle('on',t===b));combos(b.dataset.n)};
+combos(30);
 
-    <footer>
-        <p>Hecho con ❤️ por <strong>Dulce Antojazo</strong> · Pedidos al
-            <a href="https://wa.me/573006096947" target="_blank">WhatsApp</a><br>
-            siguenos en instagram como <a href="https://www.instagram.com/dulce.antojazo/"
-                target="_blank">@dulce.antojazo</a> <br>
-            tambien siguenos en tik tok como <a
-                href="https://www.tiktok.com/@dulceantojazo?_r=1&_t=ZS-959QEfKab00" target="_blank">@dulceantojazo</a>
-        </p>
-    </footer>
+let size='postre1';
+function calc(){
+  const p=DA.prod(size),n=parseInt($('#cant').value)||0;
+  if(n<1){$('#total').textContent='$0';$('#totalD').textContent='Escribe una cantidad';return}
+  const u=DA.unit(p,n);
+  $('#total').textContent=DA.fmt(u*n);
+  $('#totalD').textContent=`${n} × ${DA.fmt(u)}`+(u<p.precio?' · ¡precio por mayor!':` · desde ${p.desde} und baja a ${DA.fmt(p.mayor)}`);
+  $('#calcWa').href=DA.link(`Hola! Quiero ${n} ${p.nombre.toLowerCase()} (total ${DA.fmt(u*n)})`);$('#calcWa').target='_blank';
+}
+$('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.id;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));calc()};
+$('#cant').oninput=calc;calc();
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-
+$('#finde').innerHTML=DA.finde.map(f=>`<div class="fcard"><img src="${DA.img+f.img}" alt="${f.nombre}" loading="lazy"><div><h3>${f.nombre}</h3><p>${f.precios}</p></div></div>`).join('');
+$('#rgrid').innerHTML=DA.resenas.map(r=>`<div class="res"><div class="st">★★★★★</div><p>“${r.texto}”</p><b>— ${r.autor}</b></div>`).join('');
+</script>
 </body>
-
 </html>
