@@ -22,6 +22,7 @@
 <meta name="twitter:description" content="Mini postres, pasabocas salados y combos desde 30 personas. Más de 270 pedidos entregados. Pide por WhatsApp.">
 <meta name="twitter:image" content="https://pucxcg.github.io/DulceAntojazo/og-image.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="carrito.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,100;1,9..144,600,100&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -105,8 +106,6 @@ section{padding:90px 0}
 .price{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .price b{font-family:'Fraunces',serif;font-size:1.35rem;color:var(--acc)}
 .price small{font-size:.75rem;color:var(--lav2)}
-.prod a.mini{margin-top:6px;text-align:center;padding:10px;border-radius:12px;background:rgba(228,218,255,.08);font-weight:600;font-size:.88rem}
-.prod a.mini:hover{background:var(--wa);color:#06290f}
 .sabores{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:36px}
 .sabores span{padding:8px 16px;border-radius:999px;border:1px dashed var(--lav2);font-size:.9rem}
 
@@ -200,7 +199,10 @@ footer a:hover{color:var(--txt)}
     <div class="links">
       <a href="#catalogo">Catálogo</a><a href="#combos">Combos</a><a href="#calcular">Cotizar</a><a href="#nosotros">Nosotros</a><a href="#resenas">Reseñas</a>
     </div>
-    <a class="btn btn-wa" data-wa><span>Pedir por WhatsApp</span></a>
+    <div class="nav-r">
+      <a class="btn btn-wa" data-wa><span>Pedir por WhatsApp</span></a>
+      <button type="button" class="cart-btn" data-cart aria-label="Ver mi pedido"><span class="badge">0</span></button>
+    </div>
   </div>
 </nav>
 
@@ -235,8 +237,8 @@ footer a:hover{color:var(--txt)}
   <div class="wrap">
     <div class="head"><p class="eyebrow">Así de fácil</p><h2>Tu pedido en <em>3 pasos</em></h2></div>
     <div class="pasos">
-      <div class="paso"><div class="n">01</div><h3>Elige</h3><p>Un combo armado o los productos sueltos que quieras, en la cantidad de tu evento.</p></div>
-      <div class="paso"><div class="n">02</div><h3>Agenda</h3><p>Escríbenos por WhatsApp con 5 días de anticipación: fecha, sabores y cantidades. Te confirmamos disponibilidad y total.</p></div>
+      <div class="paso"><div class="n">01</div><h3>Elige</h3><p>Agrega a tu pedido un combo armado o los productos sueltos que quieras, con sus sabores y cantidades.</p></div>
+      <div class="paso"><div class="n">02</div><h3>Agenda</h3><p>Llena tus datos y la fecha del evento (ideal con 5 días de anticipación) y envía el pedido a nuestro WhatsApp. Te confirmamos disponibilidad y total.</p></div>
       <div class="paso"><div class="n">03</div><h3>Disfruta</h3><p>Lo preparamos por encargo y lo recibes empacado, con cucharitas, listo para servir.</p></div>
     </div>
   </div>
@@ -279,7 +281,7 @@ footer a:hover{color:var(--txt)}
         <input id="cant" type="number" min="1" value="30" inputmode="numeric">
         <div class="total" id="total">$0</div>
         <div class="total-d" id="totalD"></div>
-        <a class="btn btn-wa" id="calcWa" style="justify-content:center">Pedir esta cantidad</a>
+        <button type="button" class="btn btn-wa" id="calcWa" data-add="postre1" style="justify-content:center">Elegir sabores y agregar</button>
       </div>
     </div>
   </div>
@@ -314,7 +316,7 @@ footer a:hover{color:var(--txt)}
 <section class="final">
   <h2>¿Tienes un evento pronto? <em>Hablemos.</em></h2>
   <p>Todo es por encargo: agenda con 5 días de anticipación. Si tu evento es antes, escríbenos igual — muchas veces podemos tomarlo hasta 2 días antes.</p>
-  <a class="btn btn-wa" data-wa>Escribir por WhatsApp</a>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a href="#catalogo" class="btn btn-ghost">Armar mi pedido</a><a class="btn btn-wa" data-wa>Escribir por WhatsApp</a></div>
 </section>
 </main>
 
@@ -339,7 +341,7 @@ function catalogo(cat){
     <article class="prod"><img src="${DA.img+p.img}" alt="${p.nombre}" loading="lazy">
       <div class="body"><h3>${p.nombre}</h3><p>${p.desc}</p>
         <div class="price"><b>${p.desdeTxt?'<small style="font-size:.7rem;color:var(--mut)">desde </small>':''}${DA.fmt(p.precio)}</b><small>${p.nota}</small></div>
-        <a class="mini" target="_blank" rel="noopener" href="${DA.link('Hola! Quiero cotizar: '+p.nombre)}">Cotizar</a>
+        <button type="button" class="btn-add" data-add="${p.id}">+ Agregar</button>
       </div></article>`).join('');
 }
 catalogo('todo');
@@ -351,7 +353,7 @@ function combos(n){
     <div class="combo ${c.top?'top':''}">${c.top?'<span class="tag">Más pedido</span>':''}
       <h3>Combo ${c.id}</h3><div class="pp">${DA.fmt(c.precio)}</div><div class="pu">≈ ${DA.fmt(c.precio/n)} por invitado</div>
       <ul>${c.items.map(i=>`<li>${i}</li>`).join('')}</ul>
-      <a class="btn ${c.top?'btn-wa':'btn-ghost'}" target="_blank" rel="noopener" href="${DA.link('Hola! Quiero el Combo '+c.id+' para '+n+' personas')}">Lo quiero</a>
+      <button type="button" class="btn ${c.top?'btn-wa':'btn-ghost'}" data-combo="${c.id}">Agregar al pedido</button>
     </div>`).join('');
 }
 $('#comboTabs').innerHTML=Object.keys(DA.combos).map((n,i)=>`<button class="tab ${i?'':'on'}" data-n="${n}"><b>${n}</b> personas</button>`).join('');
@@ -361,17 +363,18 @@ combos(30);
 let size='postre1';
 function calc(){
   const p=DA.prod(size),n=parseInt($('#cant').value)||0;
-  if(n<1){$('#total').textContent='$0';$('#totalD').textContent='Escribe una cantidad';return}
+  if(n<1){$('#total').textContent='$0';$('#totalD').textContent='Escribe una cantidad';$('#calcWa').dataset.obj=0;return}
   const u=DA.unit(p,n);
   $('#total').textContent=DA.fmt(u*n);
   $('#totalD').textContent=`${n} × ${DA.fmt(u)}`+(u<p.precio?' · ¡precio por mayor!':` · desde ${p.desde} und baja a ${DA.fmt(p.mayor)}`);
-  $('#calcWa').href=DA.link(`Hola! Quiero ${n} ${p.nombre.toLowerCase()} (total ${DA.fmt(u*n)})`);$('#calcWa').target='_blank';
+  $('#calcWa').dataset.add=size;$('#calcWa').dataset.obj=n;
 }
 $('#seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=b.dataset.id;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));calc()};
 $('#cant').oninput=calc;calc();
 
-$('#finde').innerHTML=DA.finde.map(f=>`<div class="fcard"><img src="${DA.img+f.img}" alt="${f.nombre}" loading="lazy"><div><h3>${f.nombre}</h3><p>${f.precios}</p></div></div>`).join('');
+$('#finde').innerHTML=DA.finde.map(f=>`<div class="fcard"><img src="${DA.img+f.img}" alt="${f.nombre}" loading="lazy"><div><h3>${f.nombre}</h3><p>${f.precios}</p><button type="button" class="btn-add" data-add="${f.id}">+ Agregar</button></div></div>`).join('');
 $('#rgrid').innerHTML=DA.resenas.map(r=>`<div class="res"><div class="st">★★★★★</div><p>“${r.texto}”</p><b>— ${r.autor}</b></div>`).join('');
 </script>
+<script src="carrito.js"></script>
 </body>
 </html>
