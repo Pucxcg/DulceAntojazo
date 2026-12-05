@@ -26,7 +26,7 @@
     .filter(l => l.qty > 0 && (l.combo ? findCombo(l.combo) : DA.prod(l.id)));
   let cart = limpiar(store.get(KEY, []));
   let datos = store.get(KEY_DATOS, {});
-  let etapa = 1, ultimoLink = '';
+  let etapa = 1, ultimoLink = '', aviso = '';
 
   const guardar = () => store.set(KEY, cart);
   const totalProd = id => cart.filter(l => l.id === id).reduce((a, l) => a + l.qty, 0);
@@ -36,6 +36,12 @@
     const base = o ? o.precio : p.precio, mayor = o ? o.mayor : p.mayor;
     return mayor && p.desde && cantTotal >= p.desde ? mayor : base;
   }
+  const minLinea = l => (l.id && DA.prod(l.id).minSabor) || 1;
+  // Menor cantidad que puede tener una línea sin dejar el producto bajo su mínimo
+  const minPermitido = l => {
+    const p = DA.prod(l.id), resto = totalProd(l.id) - l.qty;
+    return Math.max(minLinea(l), p.min ? p.min - resto : 1);
+  };
   const unit = l => l.combo ? findCombo(l.combo).precio : precio(DA.prod(l.id), l.opt, totalProd(l.id));
   const total = () => cart.reduce((a, l) => a + unit(l) * l.qty, 0);
   const hayCombos = () => cart.some(l => l.combo);
@@ -51,6 +57,8 @@
 
   function revisar() {
     const faltan = [], tips = [];
+    cart.filter(l => l.id && l.qty < minLinea(l)).forEach(l =>
+      faltan.push(`<b>${esc(DA.prod(l.id).nombre)} · ${esc(l.opt)}</b>: mínimo ${minLinea(l)} por sabor (llevas ${l.qty})`));
     [...new Set(cart.filter(l => l.id).map(l => l.id))].forEach(id => {
       const p = DA.prod(id), t = totalProd(id);
       if (p.min && t < p.min) faltan.push(`<b>${esc(p.nombre)}</b>: mínimo ${p.min} und (llevas ${t})`);
@@ -128,11 +136,13 @@
     }).join('')}</ul>`;
     const { faltan, tips } = revisar();
     foot.innerHTML = `
+      ${aviso ? `<div class="msg tip">${aviso}</div>` : ''}
       ${faltan.length ? `<div class="msg warn">Para continuar ajusta: <br>${faltan.join('<br>')}</div>` : ''}
       ${tips.map(t => `<div class="msg tip">${t}</div>`).join('')}
       <div class="tot"><span>Total estimado</span><b>${DA.fmt(total())}</b></div>
       <button type="button" class="btn btn-wa" data-ir="2" ${faltan.length ? 'disabled' : ''}>Continuar con mis datos</button>
       <p class="fine">El domicilio tiene un costo adicional según la ubicación.</p>`;
+    aviso = '';
   }
 
   function pintarForm() {
@@ -277,7 +287,7 @@
     pick.innerHTML = `
       <div class="pk-head"><img src="${esc(DA.img + p.img)}" alt=""><div><h3>${esc(p.nombre)}</h3><p>${esc(p.precios || p.nota || '')}</p></div><button type="button" class="x" data-cerrar aria-label="Cerrar">×</button></div>
       <div class="pk-body">
-        ${unica ? '' : `<p style="font-size:.85rem;color:var(--mut)">${p.sabores ? 'Elige cuántos quieres de cada sabor.' : 'Elige las cantidades.'}</p>`}
+        ${unica ? '' : `<p style="font-size:.85rem;color:var(--mut)">${p.sabores ? `Elige cuántos quieres de cada sabor${p.minSabor ? ` (mínimo ${p.minSabor} por sabor)` : ''}.` : 'Elige las cantidades.'}</p>`}
         ${filas.map((f, i) => `<div class="pk-row"><span>${f.n ? esc(f.n) : 'Cantidad'}${f.precio ? `<small>${DA.fmt(f.precio)}${f.mayor ? ` · más de ${p.desde - 1}: ${DA.fmt(f.mayor)}` : ''}</small>` : ''}</span>${stepper(pk.q[i], `data-f="${i}"`)}</div>`).join('')}
       </div>
       <div class="pk-foot"><div id="daPkMsg"></div><div class="tot"><span id="daPkN"></span><b id="daPkT"></b></div><button type="button" class="btn btn-wa" data-agregar>Agregar al pedido</button></div>`;
@@ -293,16 +303,24 @@
     const sub = filas.reduce((a, f, i) => a + q[i] * precio(p, f.n, t), 0);
     $('#daPkN').textContent = `${n} und${enCarrito ? ` (+${enCarrito} ya en tu pedido)` : ''}`;
     $('#daPkT').textContent = DA.fmt(sub);
-    let msg = '';
-    if (objetivo && n !== objetivo) msg = `<div class="msg tip" style="margin:0">Llevas ${n} de ${objetivo}.</div>`;
-    else if (n && p.min && t < p.min) msg = `<div class="msg warn" style="margin:0">Pedido mínimo ${p.min} und.</div>`;
+    const cortos = p.minSabor ? filas.filter((f, i) => q[i] > 0 && q[i] + enLinea(p.id, f.n) < p.minSabor).map(f => f.n) : [];
+    let msg = '', error = false;
+    if (cortos.length) {
+      error = true;
+      msg = `<div class="msg warn" style="margin:0">Mínimo ${p.minSabor} por sabor: ajusta ${esc(cortos.join(', '))}.${DA.prod('degustacion') ? ' ¿Solo quieres probarlos? <button type="button" class="link" data-add="degustacion" style="font-size:inherit">Pide una degustación</button>' : ''}</div>`;
+    } else if (n && p.min && t < p.min) {
+      error = true;
+      msg = `<div class="msg warn" style="margin:0">Pedido mínimo ${p.min} und${enCarrito ? ` (ya tienes ${enCarrito} en tu pedido)` : ''}.</div>`;
+    } else if (objetivo && n !== objetivo) msg = `<div class="msg tip" style="margin:0">Llevas ${n} de ${objetivo}.</div>`;
     else if (n && p.desde && t < p.desde) {
       const o = p.opciones ? p.opciones.find(x => x.mayor) : p;
       if (o && o.mayor) msg = `<div class="msg tip" style="margin:0">Desde ${p.desde} und el precio baja a ${DA.fmt(o.mayor)} c/u.</div>`;
     }
     $('#daPkMsg').innerHTML = msg;
-    pick.querySelector('[data-agregar]').disabled = n === 0;
+    pick.querySelector('[data-agregar]').disabled = n === 0 || error;
   }
+
+  const enLinea = (id, opt) => { const l = cart.find(x => x.id === id && (x.opt || null) === opt); return l ? l.qty : 0; };
 
   function cerrarPicker() {
     pick.classList.remove('on'); pick.setAttribute('aria-hidden', 'true');
@@ -312,6 +330,7 @@
 
   function agregarPicker() {
     const { p, filas, q } = pk;
+    if (pick.querySelector('[data-agregar]').disabled) return;
     filas.forEach((f, i) => {
       if (!q[i]) return;
       const l = cart.find(x => x.id === p.id && (x.opt || null) === f.n);
@@ -325,6 +344,13 @@
     const l = cart.find(x => x.combo === id);
     if (l) l.qty++; else cart.push({ combo: id, qty: 1 });
     guardar(); avisar(`Agregado: Combo ${id}`);
+  }
+
+  function mensajeMinimo(l, m) {
+    const p = DA.prod(l.id);
+    return minLinea(l) === m && p.minSabor
+      ? `El mínimo es ${m} por sabor. Si no lo quieres, toca <b>Quitar</b>.`
+      : `El pedido mínimo de ${esc(p.nombre)} es ${p.min} und. Si no lo quieres, toca <b>Quitar</b>.`;
   }
 
   let tt;
@@ -350,12 +376,21 @@
     else if (t.dataset.d) {
       const box = t.closest('.qty'), inp = box.querySelector('input'), d = +t.dataset.d;
       if (box.dataset.f !== undefined) {
-        const i = +box.dataset.f, s = paso(pk.p);
-        pk.q[i] = Math.max(0, d > 0 ? Math.floor(pk.q[i] / s) * s + s : Math.ceil(pk.q[i] / s) * s - s);
+        const i = +box.dataset.f, s = paso(pk.p), p = pk.p, f = pk.filas[i];
+        // Mínimo de esta fila: por sabor, o el del producto si solo hay una fila
+        const m = p.minSabor ? Math.max(0, p.minSabor - enLinea(p.id, f.n))
+          : pk.filas.length === 1 ? Math.max(1, (p.min || 1) - totalProd(p.id)) : 0;
+        let v = d > 0 ? Math.floor(pk.q[i] / s) * s + s : Math.ceil(pk.q[i] / s) * s - s;
+        if (d > 0 && v < m) v = m;
+        if (d < 0 && v < m) v = p.minSabor ? 0 : m;
+        pk.q[i] = Math.max(0, v);
         inp.value = pk.q[i]; totalesPicker();
       } else {
         const l = cart[+box.dataset.i], s = l.combo ? 1 : paso(DA.prod(l.id));
-        l.qty = Math.max(1, d > 0 ? Math.floor(l.qty / s) * s + s : Math.ceil(l.qty / s) * s - s);
+        const v = d > 0 ? Math.floor(l.qty / s) * s + s : Math.ceil(l.qty / s) * s - s;
+        const m = l.combo ? 1 : minPermitido(l);
+        if (v < m) aviso = mensajeMinimo(l, m);
+        l.qty = Math.max(m, v);
         guardar(); pintar();
       }
     }
@@ -367,8 +402,9 @@
   });
   document.addEventListener('change', e => {
     const box = e.target.closest('.qty[data-i]'); if (!box) return;
-    const l = cart[+box.dataset.i], v = parseInt(e.target.value) || 0;
-    if (v < 1) cart.splice(+box.dataset.i, 1); else l.qty = v;
+    const l = cart[+box.dataset.i], v = parseInt(e.target.value) || 0, m = l.combo ? 1 : minPermitido(l);
+    if (v < 1) cart.splice(+box.dataset.i, 1);
+    else { if (v < m) aviso = mensajeMinimo(l, m); l.qty = Math.max(m, v); }
     guardar(); pintar();
   });
   document.addEventListener('keydown', e => {

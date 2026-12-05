@@ -366,7 +366,7 @@ function catalogo(cat){
 }
 catalogo('todo');
 $('#catTabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#catTabs .tab').forEach(t=>t.classList.toggle('on',t===b));catalogo(b.dataset.cat)};
-$('#sabores').innerHTML='<span style="border:0">Sabores de mini postre:</span>'+DA.sabores.map(s=>`<span>${s}</span>`).join('');
+$('#sabores').innerHTML='<span style="border:0">Sabores de mini postre (mínimo 10 por sabor):</span>'+DA.sabores.map(s=>`<span>${s}</span>`).join('');
 
 function combos(n){
   $('#comboGrid').innerHTML=DA.combos[n].map(c=>`
