@@ -1,4 +1,4 @@
-/* Datos compartidos por las 4 propuestas — un solo lugar para precios y productos */
+/* Datos de la página: precios, productos, combos y reseñas en un solo lugar */
 const DA = {
   wa: '573006096947',
   instagram: 'https://www.instagram.com/dulce.antojazo/',
@@ -80,9 +80,9 @@ const DA = {
   ],
 
   resenas: [
-    { texto: 'Nos encantó, muy deliciosos, se acabaron súper rápido. A la gente le gustó demasiado.', autor: 'Cony Carvajal' },
-    { texto: 'Muy delicioso todo, mil gracias. Cumplieron mis expectativas.', autor: 'Danna Klinger' },
-    { texto: 'Me arrepentí de no haberles pedido más sabores y más cantidad. Todos quedaron encantados.', autor: 'Paola García' },
+    { texto: 'Nos encantó, muy deliciosos, se acabaron súper rápido. A la gente le gustó demasiado.', autor: 'Cony C.' },
+    { texto: 'Muy delicioso todo, mil gracias. Cumplieron mis expectativas.', autor: 'Danna K.' },
+    { texto: 'Me arrepentí de no haberles pedido más sabores y más cantidad. Todos quedaron encantados.', autor: 'Paola G.' },
     { texto: 'Nos gustaron mucho, a nuestros invitados también. Muy buen servicio.', autor: 'Daniel' },
     { texto: '¡Los postres estaban deliciosos! Apenas era la cantidad, todos quedaban antojados. 100% recomendados, es la primera vez que los adquiría con ustedes 🤩', autor: 'Cliente · WhatsApp' },
     { texto: 'Estaban muy ricos los postres, y los sándwiches ni qué decir. Muchas gracias 🙌', autor: 'Cliente · WhatsApp' },

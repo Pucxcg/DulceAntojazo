@@ -20,7 +20,11 @@
   const paso = p => p.paso || (esFinde(p) ? 1 : 5);
   const opcion = (p, n) => p.opciones && p.opciones.find(o => o.n === n);
 
-  let cart = store.get(KEY, []).filter(l => l && l.qty > 0 && (l.combo ? findCombo(l.combo) : DA.prod(l.id)));
+  const limpiar = arr => (Array.isArray(arr) ? arr : [])
+    .filter(l => l && typeof l === 'object')
+    .map(l => ({ ...l, qty: Math.floor(Number(l.qty)) }))
+    .filter(l => l.qty > 0 && (l.combo ? findCombo(l.combo) : DA.prod(l.id)));
+  let cart = limpiar(store.get(KEY, []));
   let datos = store.get(KEY_DATOS, {});
   let etapa = 1, ultimoLink = '';
 
@@ -128,7 +132,7 @@
       ${tips.map(t => `<div class="msg tip">${t}</div>`).join('')}
       <div class="tot"><span>Total estimado</span><b>${DA.fmt(total())}</b></div>
       <button type="button" class="btn btn-wa" data-ir="2" ${faltan.length ? 'disabled' : ''}>Continuar con mis datos</button>
-      <p class="fine">El domicilio se confirma por WhatsApp.</p>`;
+      <p class="fine">El domicilio tiene un costo adicional según la ubicación.</p>`;
   }
 
   function pintarForm() {
@@ -146,32 +150,49 @@
           <label><span>Hora de entrega</span><input name="hora" type="time"></label>
         </div>
         <div id="daFechaMsg"></div>
-        <label><span>Dirección y barrio <b>*</b></span><input name="dir" autocomplete="street-address" required></label>
+        <fieldset class="opts"><legend>¿Cómo lo recibes? <b>*</b></legend>
+          <label><input type="radio" name="entrega" value="Domicilio"><span>Domicilio<small>Costo adicional según la ubicación</small></span></label>
+          <label><input type="radio" name="entrega" value="Recoger"><span>Lo recojo<small>Te confirmamos el punto por WhatsApp</small></span></label>
+        </fieldset>
+        <label id="daDir"><span>Dirección y barrio <b>*</b></span><input name="dir" autocomplete="street-address"></label>
         ${hayCombos() ? '<label><span>Sabores para los mini postres del combo</span><input name="sabCombo" placeholder="Ej. 15 maracuyá y 15 Oreo"></label>' : ''}
         <label><span>Nota (opcional)</span><textarea name="nota" placeholder="Tipo de evento, indicaciones para el domicilio…"></textarea></label>
         <label class="chk"><input type="checkbox" name="recordar" ${datos.recordar ? 'checked' : ''}>Recordar mis datos en este dispositivo para el próximo pedido.</label>
+        <label class="chk" id="daAcepto"><input type="checkbox" name="acepto"><span>Acepto las <a href="politicas.html" target="_blank" rel="noopener">políticas de pedido, abono y cancelación</a> y autorizo el uso de mis datos solo para gestionar mi pedido. <b>*</b></span></label>
         <div id="daErr"></div>
       </form>`;
     const form = $('#daForm'), f = form;
     ['nombre', 'cel', 'dir', 'sabCombo', 'nota'].forEach(k => { if (form[k] && datos[k]) form[k].value = datos[k]; });
     if (datos.fecha && datos.fecha >= min) form.fecha.value = datos.fecha;
     if (datos.hora) form.hora.value = datos.hora;
-    avisoFecha();
+    if (datos.entrega) form.querySelector(`[name=entrega][value="${datos.entrega}"]`).checked = true;
+    avisoFecha(); verDir();
     form.addEventListener('input', e => {
       leer(); e.target.classList.remove('err');
-      if (!f.querySelector('.err')) $('#daErr').innerHTML = '';
       if (e.target.name === 'fecha') avisoFecha();
+      if (e.target.name === 'entrega') { f.querySelector('.opts').classList.remove('err'); verDir(); }
+      if (e.target.name === 'acepto') $('#daAcepto').classList.remove('err');
+      if (!f.querySelector('.err')) $('#daErr').innerHTML = '';
     });
     form.addEventListener('submit', e => { e.preventDefault(); enviar(); });
     foot.innerHTML = `
       <div class="tot"><span>Total estimado</span><b>${DA.fmt(total())}</b></div>
       <button type="submit" form="daForm" class="btn btn-wa">${DA.waIcon}Enviar pedido por WhatsApp</button>
-      <p class="fine">Se abre WhatsApp con tu pedido listo. Te confirmamos disponibilidad, total y domicilio.</p>`;
+      <p class="fine">Se abre WhatsApp con tu pedido. Te respondemos con el total y los datos para el abono del 50%, que reserva tu fecha.</p>`;
+  }
+
+  function verDir() {
+    const f = $('#daForm'), dom = datos.entrega !== 'Recoger';
+    $('#daDir').hidden = !dom;
+    f.dir.required = dom;
+    if (!dom) f.dir.classList.remove('err');
+    if (!f.querySelector('.err')) $('#daErr').innerHTML = '';
   }
 
   function pintarListo() {
     body.innerHTML = `<div class="listo"><div class="ico">${DA.waIcon}</div><h3>¡Gracias!</h3>
-      <p>Abrimos WhatsApp con tu pedido. Solo falta que envíes el mensaje y te respondemos para confirmar.</p>
+      <p>Abrimos WhatsApp con tu pedido. Envía el mensaje y te respondemos con el total.</p>
+      <p style="margin-top:10px">Tu pedido queda confirmado cuando haces el <b>abono del 50%</b> y llenas el <b>formulario de agendamiento</b> que te enviamos.</p>
       <div class="msg ok" style="text-align:left">¿No se abrió WhatsApp? Toca el botón de abajo para intentarlo otra vez.</div></div>`;
     foot.innerHTML = `
       <a class="btn btn-wa" href="${esc(ultimoLink)}" target="_blank" rel="noopener">${DA.waIcon}Abrir WhatsApp otra vez</a>
@@ -181,9 +202,12 @@
   function leer() {
     const f = $('#daForm'); if (!f) return;
     ['nombre', 'cel', 'fecha', 'hora', 'dir', 'nota'].forEach(k => datos[k] = f[k].value.trim());
+    datos.entrega = (f.querySelector('[name=entrega]:checked') || {}).value || '';
     if (f.sabCombo) datos.sabCombo = f.sabCombo.value.trim();
     datos.recordar = f.recordar.checked;
-    if (datos.recordar) store.set(KEY_DATOS, datos); else store.del(KEY_DATOS);
+    datos.acepto = f.acepto.checked;
+    const { acepto, ...guardables } = datos;
+    if (datos.recordar) store.set(KEY_DATOS, guardables); else store.del(KEY_DATOS);
   }
 
   function avisoFecha() {
@@ -208,26 +232,32 @@
         L.push(`• ${l.qty} ${p.nombre}${l.opt ? ' · ' + l.opt : ''} — ${DA.fmt(u * l.qty)} (${DA.fmt(u)} c/u)`);
       }
     });
-    L.push('', `*Total estimado: ${DA.fmt(total())}* (sin domicilio)`, '', '*DATOS DE ENTREGA*',
-      `Nombre: ${d.nombre}`, `Celular: ${d.cel}`, `Fecha: ${fechaTxt(d.fecha)}${d.hora ? ' · ' + horaTxt(d.hora) : ''}`, `Dirección: ${d.dir}`);
+    L.push('', `*Total estimado: ${DA.fmt(total())}*${d.entrega === 'Domicilio' ? ' (sin domicilio)' : ''}`, '', '*DATOS DE ENTREGA*',
+      `Nombre: ${d.nombre}`, `Celular: ${d.cel}`, `Fecha: ${fechaTxt(d.fecha)}${d.hora ? ' · ' + horaTxt(d.hora) : ''}`,
+      `Entrega: ${d.entrega === 'Recoger' ? 'Lo recojo' : 'Domicilio'}`);
+    if (d.entrega === 'Domicilio') L.push(`Dirección: ${d.dir}`);
     if (hayCombos() && d.sabCombo) L.push(`Sabores del combo: ${d.sabCombo}`);
     if (d.nota) L.push(`Nota: ${d.nota}`);
-    L.push('', 'Quedo pendiente de la confirmación del total y el domicilio.');
+    L.push('', 'Acepté las políticas de pedido, abono y cancelación de la página.', 'Quedo pendiente del total y los datos para el abono del 50%.');
     return L.join('\n');
   }
 
   function enviar() {
     leer();
     const f = $('#daForm'), malos = [];
-    ['nombre', 'cel', 'fecha', 'dir'].forEach(k => { if (!datos[k]) malos.push(f[k]); });
+    ['nombre', 'cel', 'fecha'].forEach(k => { if (!datos[k]) malos.push(f[k]); });
+    if (!datos.entrega) malos.push(f.querySelector('.opts'));
+    else if (datos.entrega === 'Domicilio' && !datos.dir) malos.push(f.dir);
+    if (!datos.acepto) malos.push($('#daAcepto'));
     if (datos.cel && datos.cel.replace(/\D/g, '').length < 10) malos.push(f.cel);
     if (datos.fecha && datos.fecha < iso(enDias(DIAS_MIN))) malos.push(f.fecha);
     f.querySelectorAll('.err').forEach(x => x.classList.remove('err'));
     if (malos.length) {
       malos.forEach(x => x.classList.add('err'));
       const fechaMala = malos.includes(f.fecha) && datos.fecha;
-      $('#daErr').innerHTML = `<div class="msg warn">${fechaMala ? `La fecha debe ser desde el ${fechaTxt(iso(enDias(DIAS_MIN))).toLowerCase()}. ` : ''}Revisa los campos marcados${malos.includes(f.cel) && datos.cel ? ' (el celular debe tener 10 dígitos)' : ''}.</div>`;
-      malos[0].focus();
+      $('#daErr').innerHTML = `<div class="msg warn">${fechaMala ? `La fecha debe ser desde el ${fechaTxt(iso(enDias(DIAS_MIN))).toLowerCase()}. ` : ''}${!datos.acepto ? 'Debes aceptar las políticas para enviar el pedido. ' : ''}Revisa los campos marcados${malos.includes(f.cel) && datos.cel ? ' (el celular debe tener 10 dígitos)' : ''}.</div>`;
+      const foco = malos[0].matches('input, textarea') ? malos[0] : malos[0].querySelector('input');
+      foco.focus();
       return;
     }
     ultimoLink = DA.link(mensaje(datos));
@@ -345,7 +375,7 @@
     if (e.key !== 'Escape') return;
     if (pick.classList.contains('on')) cerrarPicker(); else if (drawer.classList.contains('on')) cerrar();
   });
-  window.addEventListener('storage', e => { if (e.key === KEY) { cart = store.get(KEY, []); pintar(); } });
+  window.addEventListener('storage', e => { if (e.key === KEY) { cart = limpiar(store.get(KEY, [])); pintar(); } });
 
   document.querySelectorAll('.cart-btn[data-cart]').forEach(b => { if (!b.querySelector('svg')) b.insertAdjacentHTML('afterbegin', icoBolsa); });
   badge();

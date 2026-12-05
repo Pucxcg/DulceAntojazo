@@ -152,6 +152,13 @@ section{padding:90px 0}
 .nos h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:10px 0 18px}
 .nos p:not(.eyebrow){color:var(--mut);margin-bottom:14px;font-size:1.05rem}
 @media(max-width:960px){.nos{grid-template-columns:1fr;gap:30px}.nos img{aspect-ratio:4/3}}
+/* políticas */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.pcard h3{font-size:1.2rem;margin-bottom:8px;color:var(--acc)}
+.pcard p{color:var(--mut);font-size:.93rem}
+@media(max-width:960px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr}}
 /* reseñas */
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
@@ -237,9 +244,9 @@ footer a:hover{color:var(--txt)}
   <div class="wrap">
     <div class="head"><p class="eyebrow">Así de fácil</p><h2>Tu pedido en <em>3 pasos</em></h2></div>
     <div class="pasos">
-      <div class="paso"><div class="n">01</div><h3>Elige</h3><p>Agrega a tu pedido un combo armado o los productos sueltos que quieras, con sus sabores y cantidades.</p></div>
-      <div class="paso"><div class="n">02</div><h3>Agenda</h3><p>Llena tus datos y la fecha del evento (ideal con 5 días de anticipación) y envía el pedido a nuestro WhatsApp. Te confirmamos disponibilidad y total.</p></div>
-      <div class="paso"><div class="n">03</div><h3>Disfruta</h3><p>Lo preparamos por encargo y lo recibes empacado, con cucharitas, listo para servir.</p></div>
+      <div class="paso"><div class="n">01</div><h3>Arma tu pedido</h3><p>Agrega un combo o los productos sueltos que quieras, con sus sabores y cantidades, y envíalo a nuestro WhatsApp con la fecha de tu evento.</p></div>
+      <div class="paso"><div class="n">02</div><h3>Reserva tu fecha</h3><p>Te confirmamos el total. Abona el 50% y llena el formulario de agendamiento que te enviamos: con los dos, tu pedido queda confirmado.</p></div>
+      <div class="paso"><div class="n">03</div><h3>Recibe y disfruta</h3><p>Recógelo o pídelo a domicilio (costo adicional según la ubicación). El 50% restante se paga el día de la entrega.</p></div>
     </div>
   </div>
 </section>
@@ -306,6 +313,19 @@ footer a:hover{color:var(--txt)}
   </div>
 </section>
 
+<section id="politicas" class="pol">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Antes de pedir</p><h2>Lo que debes <em>saber</em></h2></div>
+    <div class="pgrid">
+      <div class="pcard"><h3>Abono del 50%</h3><p>Reserva tu fecha. El pedido se confirma con el abono y el formulario de agendamiento completo.</p></div>
+      <div class="pcard"><h3>Entregas</h3><p>En conjuntos se entrega en portería o sales a recibir. El saldo se paga antes de entregar el pedido.</p></div>
+      <div class="pcard"><h3>Cancelaciones</h3><p>La devolución del abono depende de con cuánta anticipación pediste. Los pedidos urgentes no tienen devolución.</p></div>
+      <div class="pcard"><h3>Cuidado</h3><p>Refrigéralos al recibirlos y no los dejes al sol: duran de 1 a 2 horas sin refrigeración.</p></div>
+    </div>
+    <p class="cnote"><a href="politicas.html">Ver políticas completas y tratamiento de datos</a></p>
+  </div>
+</section>
+
 <section id="resenas">
   <div class="wrap">
     <div class="head"><p class="eyebrow">Lo que dicen</p><h2>Eventos que <em>se acabaron rápido</em></h2></div>
@@ -322,7 +342,7 @@ footer a:hover{color:var(--txt)}
 
 <footer>
   <div class="wrap">
-    <span>© Dulce Antojazo · Cali, Colombia</span>
+    <span>© Dulce Antojazo · Cali, Colombia · <a href="politicas.html">Políticas y datos personales</a></span>
     <span><a href="#" data-ig>Instagram @dulce.antojazo</a> · <a href="#" data-tt>TikTok @dulceantojazo</a> · 300 609 69 47</span>
   </div>
 </footer>
