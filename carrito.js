@@ -1,7 +1,7 @@
 /* Carrito de pedido → formulario → WhatsApp. Depende de datos.js (DA). */
 (() => {
   const KEY = 'da_carrito', KEY_DATOS = 'da_datos';
-  const DIAS_MIN = 2, DIAS_IDEAL = 5;
+  const DIAS_MIN = 3, DIAS_IDEAL = 5;
 
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
@@ -28,10 +28,17 @@
   const paso = p => p.paso || (esFinde(p) ? 1 : 5);
   const opcion = (p, n) => p.opciones && p.opciones.find(o => o.n === n);
 
+  // Descarta sabores u opciones que ya no existen (p. ej. un carrito guardado antes de quitar las de pollo)
+  const optValida = l => {
+    const p = DA.prod(l.id);
+    if (p.sabores) return DA.sabores.includes(l.opt);
+    if (p.opciones) return p.opciones.some(o => o.n === l.opt);
+    return l.opt == null;
+  };
   const limpiar = arr => (Array.isArray(arr) ? arr : [])
     .filter(l => l && typeof l === 'object')
     .map(l => ({ ...l, qty: Math.floor(Number(l.qty)) }))
-    .filter(l => l.qty > 0 && (l.combo ? findCombo(l.combo) : DA.prod(l.id)));
+    .filter(l => l.qty > 0 && (l.combo ? findCombo(l.combo) : DA.prod(l.id) && optValida(l)));
   let cart = limpiar(store.get(KEY, []));
   let datos = store.get(KEY_DATOS, {});
   let etapa = 1, ultimoLink = '', ultimoMsg = '', copiado = false, aviso = '';
