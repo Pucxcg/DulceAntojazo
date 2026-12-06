@@ -21,6 +21,9 @@
     : /FBAN|FBAV|FB_IAB/i.test(ua) ? 'Facebook' : '';
   const tactil = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
+  // Eventos anónimos para Umami: nunca se envían nombre, celular ni dirección
+  const medir = (evento, info) => { try { if (window.umami) window.umami.track(evento, info); } catch {} };
+
   const findCombo = id => {
     for (const n in DA.combos) { const c = DA.combos[n].find(x => x.id === id); if (c) return { ...c, n: +n }; }
   };
@@ -128,6 +131,7 @@
 
   function abrir(e = 1) {
     cerrarPicker(); toast.classList.remove('on');
+    if (cart.length && e === 1) medir('ver-pedido', { productos: nProductos(), total: total() });
     etapa = cart.length ? e : (etapa === 3 ? 3 : 1);
     pintar();
     drawer.classList.add('on'); ov.classList.add('on'); drawer.setAttribute('aria-hidden', 'false');
@@ -357,6 +361,7 @@
     ultimoLink = DA.link(ultimoMsg);
     if (app) copiado = copiar(ultimoMsg);
     else window.open(ultimoLink, '_blank', 'noopener');
+    medir('enviar-pedido', { total: total(), productos: nProductos(), entrega: datos.entrega, navegador: app || 'normal', forma: app ? 'copiado' : 'whatsapp' });
     cart = []; guardar();
     etapa = 3; pintar(); body.scrollTop = 0;
   }
@@ -422,6 +427,7 @@
       if (l) l.qty += q[i]; else cart.push({ id: p.id, opt: f.n, qty: q[i] });
     });
     guardar(); cerrarPicker(); avisar(`Agregado: ${p.nombre}`);
+    medir('agregar-producto', { producto: p.nombre, unidades: q.reduce((a, b) => a + b, 0) });
   }
 
   function agregarCombo(id) {
@@ -429,6 +435,7 @@
     const l = cart.find(x => x.combo === id);
     if (l) l.qty++; else cart.push({ combo: id, qty: 1 });
     guardar(); avisar(`Agregado: Combo ${id}`);
+    medir('agregar-combo', { combo: `${id} (${c.n} personas)` });
   }
 
   function mensajeMinimo(l, m) {
@@ -479,11 +486,16 @@
     else if (t.dataset.combo) { e.preventDefault(); agregarCombo(t.dataset.combo); }
     else if (t.hasAttribute('data-cart')) { e.preventDefault(); abrir(1); }
     else if (t.hasAttribute('data-cerrar')) { if (pick.contains(t)) cerrarPicker(); else cerrar(); }
-    else if (t.dataset.ir) { if (etapa === 2) leer(); etapa = +t.dataset.ir; pintar(); body.scrollTop = 0; }
+    else if (t.dataset.ir) {
+      if (etapa === 2) leer();
+      if (t.dataset.ir === '2') medir('continuar-datos', { productos: nProductos(), total: total() });
+      etapa = +t.dataset.ir; pintar(); body.scrollTop = 0;
+    }
     else if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); guardar(); pintar(); }
     else if (t.hasAttribute('data-agregar')) agregarPicker();
     else if (t.hasAttribute('data-copiar')) {
       const ok = copiar(ultimoMsg);
+      medir('copiar-pedido', { navegador: app || 'normal', ok });
       if (ok) { copiado = true; t.textContent = '¡Copiado!'; setTimeout(() => { t.textContent = app ? 'Copiar pedido otra vez' : 'Copiar pedido'; }, 2000); }
       else { const d = $('.vermsg'); if (d) { d.open = true; d.querySelector('textarea').select(); } t.textContent = 'Mantén presionado el mensaje para copiarlo'; }
     }
@@ -508,6 +520,12 @@
         guardar(); pintar();
       }
     }
+  });
+
+  // Clics en los botones de WhatsApp de la página (sin pasar por el carrito)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-wa]'); if (!a) return;
+    medir('whatsapp-directo', { lugar: a.closest('nav') ? 'menu' : a.closest('.hero') ? 'inicio' : a.classList.contains('float') ? 'flotante' : 'final' });
   });
 
   document.addEventListener('input', e => {
